@@ -48,7 +48,7 @@ h2{font-size:clamp(26px,3vw,34px);font-weight:700;font-stretch:80%;margin:0 0 22
 section{padding:clamp(56px,7vw,100px) 0}
 
 /* stills */
-.stills{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.stills{display:grid;grid-auto-flow:dense;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
 .still{position:relative;aspect-ratio:16/9;background:#141618;overflow:hidden}
 .still.wide{grid-column:1/-1;aspect-ratio:2.39/1}
 .still img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .8s cubic-bezier(.2,.7,.2,1)}
@@ -180,16 +180,32 @@ footer{border-top:1px solid var(--line);padding:22px 0;font-size:13.5px;color:va
     im.src = path;
   };
 
-  /* stills: still-01.jpg ... still-07.jpg, first one wide */
+  /* stills: still-01.jpg ... still-07.jpg; only real images are shown, section hides if there are none */
   const grid = document.getElementById('grid');
+  let pending = 7, found = 0;
+  const done = () => {
+    if (--pending) return;
+    if (!found) {
+      document.getElementById('stills').style.display = 'none';
+      document.querySelector('.bar a[href="#stills"]').style.display = 'none';
+    }
+    const first = grid.querySelector('.still');
+    if (first) first.classList.add('wide');
+  };
   for (let i = 1; i <= 7; i++) {
     const n = String(i).padStart(2, '0');
-    const d = document.createElement('div');
-    d.className = 'still' + (i === 1 ? ' wide' : '');
-    d.innerHTML = `<div class="ph">still-${n}.jpg</div><div class="cap"></div>`;
-    d.querySelector('.cap').textContent = 'Final comp';
-    imgSlot(d, `still-${n}.jpg`, 'Still from finished shot');
-    grid.appendChild(d);
+    const im = new Image();
+    im.alt = 'Still from a finished shot';
+    im.onload = () => {
+      const d = document.createElement('div');
+      d.className = 'still';
+      d.style.order = i;
+      d.appendChild(im);
+      grid.appendChild(d);
+      found++; done();
+    };
+    im.onerror = done;
+    im.src = `still-${n}.jpg`;
   }
 
   /* credits as a poster wall, posters/<name>.jpg if present */
