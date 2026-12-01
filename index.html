@@ -2,62 +2,108 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Martina Regan, Compositor</title>
+<meta name="description" content="Martina Regan, Nuke compositor in Amsterdam. Showreel, credits and contact.">
+<meta name="theme-color" content="#0c0c0c">
+<meta property="og:title" content="Martina Regan, Compositor">
+<meta property="og:description" content="Nuke compositor in Amsterdam. Showreel and credits.">
+<meta property="og:image" content="https://martinaregan.github.io/reel-poster.jpg">
+<meta property="og:url" content="https://martinaregan.github.io/">
+<meta property="og:type" content="website">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%230c0c0c'/%3E%3Ctext x='16' y='22' text-anchor='middle' font-family='Arial' font-weight='700' font-size='17' fill='%23ece9e4'%3EMR%3C/text%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
-/* VOICE: nothing but the facts
-   IDEA: a single title card: name, reel, two links
-   PICTURE: the showreel
-   COLOUR and TYPE: near black, warm white, grey; Inter Tight
-   LAYOUT: one screen, centred column */
-:root{color-scheme:dark;--bg:#0c0c0c;--ink:#ece9e4;--soft:#8a8a8a}
+:root{color-scheme:dark;--bg:#0c0c0c;--ink:#ece9e4;--soft:#8a8a8a;--line:#2a2a2a}
 *{box-sizing:border-box;min-width:0}
-body{margin:0;min-height:100svh;background:var(--bg);color:var(--ink);font:16px/1.5 "Inter Tight",system-ui,sans-serif;display:flex;align-items:center}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;min-height:100svh;background:var(--bg);color:var(--ink);font:16px/1.5 "Inter Tight",system-ui,-apple-system,sans-serif;display:flex;align-items:center}
 main{width:100%;max-width:1280px;margin:0 auto;padding:clamp(24px,5vh,56px) max(4vw,16px)}
 .top{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:8px 24px;margin-bottom:18px}
-h1{margin:0;font-size:clamp(22px,2.2vw,28px);font-weight:600;letter-spacing:-.01em}
+h1{margin:0;font-size:clamp(24px,2.2vw,28px);font-weight:600;letter-spacing:-.01em}
 h1 span{color:var(--soft);font-weight:400}
 .links{display:flex;flex-wrap:wrap;gap:6px 22px}
-.links a,.links button{color:var(--ink);font:500 16px "Inter Tight",sans-serif;text-decoration:underline;text-underline-offset:4px;text-decoration-color:rgba(236,233,228,.35);background:none;border:0;padding:6px 0;cursor:pointer}
-.links a:hover,.links button:hover{text-decoration-color:var(--ink)}
-.links a:focus-visible,.links button:focus-visible{outline:2px solid var(--ink);outline-offset:3px}
-.reel{position:relative;background:#000;aspect-ratio:2.39/1}
+.links a{color:var(--ink);font:500 16px "Inter Tight",sans-serif;text-decoration:underline;text-underline-offset:4px;text-decoration-color:rgba(236,233,228,.35);padding:8px 0}
+.links a:hover{text-decoration-color:var(--ink)}
+a:focus-visible,button:focus-visible{outline:2px solid var(--ink);outline-offset:3px}
+
+.reel{position:relative;background:#000;aspect-ratio:2.39/1;overflow:hidden}
 .reel video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
-.under{display:flex;justify-content:space-between;gap:12px;margin-top:12px;font-size:14px;color:var(--soft)}
-.under button{font:500 14px "Inter Tight",sans-serif;color:var(--soft);background:none;border:0;padding:6px 0;cursor:pointer;text-decoration:underline;text-underline-offset:3px}
+.play{position:absolute;inset:0;display:none;place-items:center;background:rgba(0,0,0,.25);border:0;cursor:pointer;color:#fff}
+.play span{width:64px;height:64px;border-radius:50%;background:rgba(0,0,0,.55);border:1.5px solid rgba(255,255,255,.8);display:grid;place-items:center;font-size:22px;padding-left:4px}
+.reel.paused .play{display:grid}
+
+.under{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px 16px;margin-top:12px;font-size:14px;color:var(--soft)}
+.btns{display:flex;gap:18px}
+.under button{font:500 14px "Inter Tight",sans-serif;color:var(--soft);background:none;border:0;padding:8px 0;cursor:pointer;text-decoration:underline;text-underline-offset:3px}
 .under button:hover{color:var(--ink)}
-@media(max-width:700px){.reel{aspect-ratio:16/9}}
+
+/* phones */
+@media(max-width:700px){
+  body{align-items:flex-start}
+  main{padding:calc(env(safe-area-inset-top) + 28px) 0 calc(env(safe-area-inset-bottom) + 28px)}
+  .top{display:block;padding:0 20px;margin-bottom:22px}
+  h1{font-size:28px;line-height:1.15}
+  h1 span{display:block}
+  .links{display:grid;grid-template-columns:1fr;gap:10px;margin-top:22px}
+  .links a{display:flex;align-items:center;justify-content:center;min-height:50px;border:1px solid var(--line);border-radius:12px;text-decoration:none;font-size:16px;overflow-wrap:anywhere;text-align:center}
+  .links a:active{background:#1a1a1a}
+  .reel{aspect-ratio:2.39/1}
+  .under{padding:0 20px;margin-top:14px}
+  .under button{font-size:15px;padding:12px 0}
+}
+@media (prefers-reduced-motion:reduce){.links a{transition:none}}
 </style>
 </head>
 <body>
 <main>
   <div class="top">
     <h1>Martina Regan <span>Compositor</span></h1>
-    <div class="links">
+    <nav class="links" aria-label="Links">
       <a href="https://www.imdb.com/name/nm13672080/">IMDb</a>
-      <a href="mailto:regantina@gmail.com" id="mail">regantina@gmail.com</a>
-    </div>
+      <a href="mailto:regantina@gmail.com">regantina@gmail.com</a>
+    </nav>
   </div>
-  <div class="reel">
-    <video id="vid" autoplay muted loop playsinline preload="auto" poster="reel-poster.jpg">
-      <source src="reel.mp4" type="video/mp4">
-    </video>
+  <div class="reel" id="reel">
+    <video id="vid" autoplay muted loop playsinline preload="metadata" poster="reel-poster.jpg"></video>
+    <button class="play" id="play" type="button" aria-label="Play showreel"><span>&#9654;</span></button>
   </div>
   <div class="under">
     <span>Showreel</span>
-    <button id="snd" type="button">Sound on</button>
+    <div class="btns">
+      <button id="snd" type="button">Sound on</button>
+      <button id="fs" type="button">Full screen</button>
+    </div>
   </div>
 </main>
 <script>
 {
-  const vid = document.getElementById('vid'), snd = document.getElementById('snd');
+  const vid = document.getElementById('vid'), reel = document.getElementById('reel');
+  /* smaller file for phones and slow connections */
+  const small = matchMedia('(max-width: 900px)').matches || (navigator.connection && navigator.connection.saveData);
+  vid.src = small ? 'reel-720.mp4' : 'reel.mp4';
+
+  const tryPlay = () => vid.play().then(() => reel.classList.remove('paused')).catch(() => reel.classList.add('paused'));
+  vid.addEventListener('loadeddata', tryPlay, {once: true});
+  vid.addEventListener('pause', () => reel.classList.add('paused'));
+  vid.addEventListener('play', () => reel.classList.remove('paused'));
+  document.getElementById('play').addEventListener('click', tryPlay);
+
+  const snd = document.getElementById('snd');
   snd.addEventListener('click', () => {
     vid.muted = !vid.muted;
     snd.textContent = vid.muted ? 'Sound on' : 'Sound off';
-    if (!vid.muted) vid.play().catch(() => {});
+    tryPlay();
+  });
+
+  document.getElementById('fs').addEventListener('click', () => {
+    vid.muted = false; snd.textContent = 'Sound off';
+    tryPlay();
+    if (vid.requestFullscreen) vid.requestFullscreen().catch(() => {});
+    else if (vid.webkitEnterFullscreen) vid.webkitEnterFullscreen();
   });
 }
 </script>
