@@ -15,7 +15,7 @@
    LAYOUT: full-bleed viewer hero, stats strip, known-for posters, node graph process, services, credits table, brand reel, contact */
 :root{color-scheme:dark;--bg:#0d1719;--panel:#132226;--panel2:#17292e;--line:#23373c;--ink:#ece8e1;--soft:#9fb0b0;--acc:#ff6f52;--teal:#4fa39b}
 *{box-sizing:border-box;min-width:0}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Archivo,system-ui,sans-serif;overflow-x:clip}
+body{margin:0;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)' opacity='.05'/%3E%3C/svg%3E");background:var(--bg);color:var(--ink);font:16px/1.6 Archivo,system-ui,sans-serif;overflow-x:clip}
 a{color:inherit}
 html{scroll-padding-top:72px;scroll-behavior:smooth}
 .wrap{max-width:1240px;margin:0 auto}
@@ -36,33 +36,27 @@ nav .name{font-weight:800;font-stretch:80%;font-size:20px;margin-right:auto;text
 nav a.l{text-decoration:none;color:rgba(236,232,225,.78);font-weight:500;padding:10px 0}
 nav a.l:hover,nav a.l:focus-visible{color:#fff}
 
-/* hero viewer */
-.hero{position:relative;height:min(100svh,880px);min-height:560px;overflow:hidden;background:#000;--x:55%;touch-action:pan-y}
-.hero svg.scene{position:absolute;inset:0;width:100%;height:100%;display:block}
-.hero .comp{clip-path:inset(0 0 0 var(--x))}
-.hero .shade{position:absolute;inset:0;background:linear-gradient(180deg,rgba(13,23,25,.55) 0%,rgba(13,23,25,0) 22%,rgba(13,23,25,0) 45%,rgba(13,23,25,.92) 100%);pointer-events:none}
-.guides{position:absolute;inset:9% 6%;border:1px dashed rgba(255,255,255,.22);pointer-events:none}
-.guides::before,.guides::after{content:"";position:absolute;left:50%;top:50%;background:rgba(255,255,255,.35)}
-.guides::before{width:22px;height:1px;margin-left:-11px}.guides::after{width:1px;height:22px;margin-top:-11px}
-.hud{position:absolute;font:600 13px/1 Archivo,sans-serif;font-variant-numeric:tabular-nums;color:rgba(255,255,255,.85);background:rgba(10,16,18,.6);padding:7px 10px;border-radius:6px;pointer-events:none;white-space:nowrap}
-.hud.tc{right:max(5vw,16px);top:78px}
-.hud.pl{top:78px;right:calc(100% - var(--x) + 14px)}
-.hud.cp{top:78px;left:calc(var(--x) + 14px)}
-.wipe{position:absolute;top:0;bottom:0;left:var(--x);width:2px;margin-left:-1px;background:var(--acc);box-shadow:0 0 18px rgba(255,111,82,.7)}
-.knob{position:absolute;top:58%;left:var(--x);width:48px;height:48px;margin:-24px 0 0 -24px;border-radius:50%;background:var(--acc);border:3px solid #fff;cursor:ew-resize;display:grid;place-items:center;color:#fff;font-weight:800;box-shadow:0 6px 24px rgba(0,0,0,.45)}
-.knob:focus-visible{outline:3px solid #fff;outline-offset:4px}
-.title{position:absolute;left:max(5vw,16px);right:max(5vw,16px);bottom:clamp(28px,6vh,64px);pointer-events:none}
-.title > *{pointer-events:auto}
-.kicker{font-size:15px;font-weight:600;color:var(--acc);margin-bottom:8px}
-.title h1{font-size:clamp(58px,11vw,150px);font-weight:900;font-stretch:68%;letter-spacing:-.01em;line-height:.9;text-shadow:0 4px 40px rgba(0,0,0,.45)}
-.title p{font-size:clamp(16px,1.6vw,19px);color:rgba(236,232,225,.88);margin:16px 0 0;max-width:52ch}
-.btns{display:flex;flex-wrap:wrap;gap:12px;margin-top:22px}
-.btn{display:inline-flex;align-items:center;gap:8px;min-height:48px;padding:0 22px;border-radius:999px;font:600 16px Archivo,sans-serif;text-decoration:none;border:2px solid rgba(236,232,225,.85);background:rgba(13,23,25,.35);color:var(--ink);cursor:pointer;transition:transform .2s,background .2s}
+/* hero */
+.hero{position:relative;min-height:min(100svh,900px);display:flex;align-items:center;padding:110px max(5vw,16px) 70px;overflow:hidden;
+  background:radial-gradient(90% 70% at 78% 40%,#1b3237 0%,var(--bg) 62%)}
+.glow{position:absolute;width:60vmax;height:60vmax;right:-18vmax;top:-10vmax;border-radius:50%;background:radial-gradient(circle,rgba(255,111,82,.16),transparent 60%);pointer-events:none}
+.heroin{position:relative;width:100%;display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:clamp(28px,5vw,80px);align-items:center}
+.kicker{font-size:15px;font-weight:600;color:var(--acc);margin-bottom:10px}
+.htext h1{font-size:clamp(64px,10vw,148px);font-weight:900;font-stretch:66%;letter-spacing:-.01em;line-height:.88}
+.htext p{font-size:clamp(17px,1.5vw,19px);color:rgba(236,232,225,.85);margin:22px 0 0;max-width:46ch}
+.btns{display:flex;flex-wrap:wrap;gap:12px;margin-top:26px}
+.btn{display:inline-flex;align-items:center;gap:8px;min-height:48px;padding:0 22px;border-radius:999px;font:600 16px Archivo,sans-serif;text-decoration:none;border:2px solid rgba(236,232,225,.85);background:transparent;color:var(--ink);cursor:pointer;transition:transform .2s}
 .btn:hover{transform:translateY(-2px)}
 .btn.main{background:var(--acc);border-color:var(--acc);color:#fff}
 .btn:focus-visible{outline:3px solid #fff;outline-offset:3px}
-.hint{position:absolute;right:max(5vw,16px);bottom:clamp(28px,6vh,64px);font-size:13.5px;color:rgba(236,232,225,.7);pointer-events:none;text-align:right;max-width:26ch}
-
+.stackp{position:relative;height:clamp(380px,46vw,560px)}
+.stackp .poster{position:absolute;width:40%;aspect-ratio:2/3;top:50%;left:50%}
+.stackp .poster:nth-child(1){transform:translate(-122%,-56%) rotate(-7deg);z-index:1}
+.stackp .poster:nth-child(2){transform:translate(-68%,-44%) rotate(-2deg);z-index:2}
+.stackp .poster:nth-child(3){transform:translate(-14%,-52%) rotate(3deg);z-index:3}
+.stackp .poster:nth-child(4){transform:translate(40%,-42%) rotate(8deg);z-index:4}
+.stackp .poster:hover{z-index:9;box-shadow:0 40px 70px -24px rgba(0,0,0,.95)}
+@media(max-width:860px){.heroin{grid-template-columns:minmax(0,1fr)}.stackp{height:clamp(300px,80vw,440px)}}
 /* stats */
 .stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,180px),1fr));border-block:1px solid var(--line);background:var(--panel)}
 .stats div{padding:26px max(3vw,16px);border-right:1px solid var(--line)}
@@ -181,82 +175,19 @@ footer{padding:22px max(5vw,16px);font-size:13.5px;color:var(--soft);border-top:
 </nav>
 
 <header class="hero" id="top">
-  <svg class="scene" viewBox="0 0 1600 900" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
-    <defs>
-      <pattern id="winP" width="26" height="30" patternUnits="userSpaceOnUse"><rect width="26" height="30" fill="#585f63"/><rect x="7" y="8" width="11" height="13" fill="#6a7276"/></pattern>
-      <g id="city">
-        <rect x="0" y="360" width="190" height="540"/><rect x="170" y="250" width="230" height="650"/>
-        <rect x="380" y="430" width="150" height="470"/><rect x="520" y="170" width="250" height="730"/>
-        <rect x="900" y="230" width="230" height="670"/><rect x="1110" y="390" width="170" height="510"/>
-        <rect x="1260" y="300" width="200" height="600"/><rect x="1440" y="420" width="160" height="480"/>
-        <rect x="560" y="120" width="40" height="60"/><rect x="960" y="190" width="18" height="50"/>
-      </g>
-      <linearGradient id="fog" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#b9bec1" stop-opacity="0"/><stop offset="1" stop-color="#b9bec1" stop-opacity=".5"/></linearGradient>
-    </defs>
-    <rect width="1600" height="900" fill="#b4b9bc"/>
-    <use href="#city" fill="url(#winP)"/>
-    <rect x="770" y="300" width="130" height="600" fill="#4f565a"/>
-    <rect x="610" y="250" width="380" height="250" fill="#2fae4c"/>
-    <g stroke="#fff" stroke-width="5">
-      <path d="M628 268 l18 18 M646 268 l-18 18 M954 268 l18 18 M972 268 l-18 18 M628 464 l18 18 M646 464 l-18 18 M954 464 l18 18 M972 464 l-18 18 M792 366 l18 18 M810 366 l-18 18"/>
-    </g>
-    <rect y="740" width="1600" height="160" fill="#454b4e"/>
-    <rect y="740" width="1600" height="160" fill="url(#fog)" opacity=".4"/>
-    <path d="M1240 900 V330" stroke="#1f2427" stroke-width="14"/>
-    <path d="M1170 342 H1330" stroke="#1f2427" stroke-width="10"/>
-    <rect x="1216" y="306" width="48" height="40" fill="#1f2427"/>
-    <rect x="1170" y="842" width="140" height="40" rx="8" fill="#6b5a3e"/>
-    <path d="M1300 870 C1380 860 1420 900 1500 880" stroke="#141819" stroke-width="7" fill="none"/>
-  </svg>
-
-  <svg class="scene comp" viewBox="0 0 1600 900" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
-    <defs>
-      <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
-        <stop offset="0" stop-color="#1d1a3a"/><stop offset=".42" stop-color="#7a2f4f"/><stop offset=".7" stop-color="#e2603f"/><stop offset="1" stop-color="#f7b56b"/>
-      </linearGradient>
-      <radialGradient id="sun" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#ffe2b0"/><stop offset=".35" stop-color="#ffb877" stop-opacity=".8"/><stop offset="1" stop-color="#ff7a52" stop-opacity="0"/></radialGradient>
-      <linearGradient id="ad" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ff6f52"/><stop offset=".6" stop-color="#9b2f6b"/><stop offset="1" stop-color="#2b1d4a"/></linearGradient>
-      <linearGradient id="road" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2a2235"/><stop offset="1" stop-color="#120f1a"/></linearGradient>
-      <pattern id="winC" width="26" height="30" patternUnits="userSpaceOnUse"><rect width="26" height="30" fill="#1a1828"/><rect x="7" y="8" width="11" height="13" fill="#f7c873" opacity=".9"/></pattern>
-      <pattern id="winD" width="26" height="30" patternUnits="userSpaceOnUse"><rect width="26" height="30" fill="#1a1828"/><rect x="7" y="8" width="11" height="13" fill="#2a2840"/></pattern>
-      <filter id="blur"><feGaussianBlur stdDeviation="6"/></filter>
-    </defs>
-    <rect width="1600" height="900" fill="url(#sky)"/>
-    <circle cx="1100" cy="520" r="300" fill="url(#sun)"/>
-    <g fill="#fff" opacity=".7"><circle cx="210" cy="90" r="2"/><circle cx="420" cy="150" r="1.5"/><circle cx="1320" cy="80" r="2"/><circle cx="1480" cy="170" r="1.5"/><circle cx="820" cy="60" r="1.5"/></g>
-    <use href="#city" fill="url(#winD)"/>
-    <use href="#city" fill="url(#winC)" opacity=".55"/>
-    <rect x="770" y="300" width="130" height="600" fill="#191726"/>
-    <rect x="610" y="250" width="380" height="250" fill="url(#ad)"/>
-    <circle cx="800" cy="350" r="62" fill="#ffd9a0"/>
-    <path d="M650 450 H950" stroke="#fff" stroke-width="10" opacity=".95"/>
-    <path d="M700 476 H900" stroke="#fff" stroke-width="5" opacity=".7"/>
-    <rect x="606" y="246" width="388" height="258" fill="none" stroke="#ffb6a0" stroke-width="3" opacity=".6"/>
-    <rect y="740" width="1600" height="160" fill="url(#road)"/>
-    <g filter="url(#blur)" opacity=".45" transform="translate(0 1490) scale(1 -1)">
-      <rect x="610" y="750" width="380" height="250" fill="url(#ad)"/>
-    </g>
-    <path d="M0 760 H1600" stroke="#ff8a62" stroke-width="2" opacity=".45"/>
-    <g fill="#ffd27a" opacity=".85"><circle cx="120" cy="728" r="5"/><circle cx="460" cy="728" r="5"/><circle cx="1180" cy="728" r="5"/><circle cx="1520" cy="728" r="5"/></g>
-  </svg>
-
-  <div class="shade"></div>
-  <div class="guides"></div>
-  <span class="hud pl">Plate</span><span class="hud cp">Comp</span>
-  <span class="hud tc" id="tc">01:00:00:00</span>
-  <div class="wipe"></div>
-  <div class="knob" id="knob" tabindex="0" role="slider" aria-label="Wipe between plate and comp" aria-valuemin="0" aria-valuemax="100" aria-valuenow="55">&#8596;</div>
-
-  <div class="title">
-    <div class="kicker">Nuke compositor, Amsterdam</div>
-    <h1>Martina<br>Regan</h1>
-    <p>Clean plates, convincing keys, screen inserts and skies for film, TV and advertising. Shots that look like nothing was ever done to them.</p>
-    <div class="btns">
-      <a class="btn main" href="#contact">Get a quote</a>
-      <a class="btn" href="#credits">See credits</a>
+  <div class="glow"></div>
+  <div class="wrap heroin">
+    <div class="htext">
+      <div class="kicker">Nuke compositor, Amsterdam</div>
+      <h1>Martina<br>Regan</h1>
+      <p>Clean plates, convincing keys, screen inserts and skies for film, TV and advertising. Shots that look like nothing was ever done to them.</p>
+      <div class="btns">
+        <a class="btn main" href="#contact">Get a quote</a>
+        <a class="btn" href="#credits">See credits</a>
+      </div>
     </div>
+    <div class="stackp" id="stackp" aria-label="Known for"></div>
   </div>
-  <div class="hint">Drag the wipe to compare the plate with the finished shot. Illustration only.</div>
 </header>
 
 <div class="stats rv">
@@ -269,12 +200,11 @@ footer{padding:22px max(5vw,16px);font-size:13.5px;color:var(--soft);border-top:
 <section class="band" id="credits">
   <div class="wrap">
     <div class="head rv">
-      <div><h2>Known for</h2><p class="muted" style="margin:0">Feature films and series I've composited on, from IMDb.</p></div>
+      <div><h2>Credits</h2><p class="muted" style="margin:0">Feature films and series I've composited on, all listed on IMDb.</p></div>
       <a class="btn" href="https://www.imdb.com/name/nm13672080/">Full credits on IMDb</a>
     </div>
-    <div class="posters rv" id="posters"></div>
 
-    <div class="cred" style="margin-top:clamp(48px,6vw,80px)">
+    <div class="cred">
       <div class="rv">
         <h3 style="margin-bottom:14px">Film and TV, 2022 to now</h3>
         <div class="wall" id="wall"></div>
@@ -367,7 +297,7 @@ footer{padding:22px max(5vw,16px);font-size:13.5px;color:var(--soft);border-top:
     waves:'<path d="M0 150 Q40 130 80 150 T160 150 T240 150 T320 150 V450 H0 Z" fill="#fff" opacity=".12"/><path d="M0 190 Q40 170 80 190 T160 190 T240 190 T320 190 V450 H0 Z" fill="#fff" opacity=".1"/>',
     peaks:'<path d="M0 260 L80 140 L140 220 L200 110 L300 260 Z" fill="#fff" opacity=".2"/><path d="M180 140 L200 110 L222 145 Z" fill="#fff" opacity=".5"/>'
   };
-  document.getElementById('posters').innerHTML = known.map(x => `
+  document.getElementById('stackp').innerHTML = known.map(x => `
     <div class="poster" style="background:linear-gradient(160deg,${x.a},${x.b})">
       <svg viewBox="0 0 300 450" preserveAspectRatio="xMidYMid slice" aria-hidden="true">${motif[x.s]}</svg>
       <img src="posters/${slug(x.t)}.jpg" alt="${x.t} poster" loading="lazy">
@@ -462,30 +392,6 @@ footer{padding:22px max(5vw,16px);font-size:13.5px;color:var(--soft);border-top:
     ["Colour-managed delivery","ACES and OCIO workflows, delivered in the formats your edit and grade need.",'<circle cx="13" cy="14" r="8"/><circle cx="23" cy="14" r="8"/><circle cx="18" cy="23" r="8"/>']
   ];
   document.getElementById('svc').innerHTML = svc.map(s => `<div class="rv">${ico(s[2])}<h3>${s[0]}</h3><p>${s[1]}</p></div>`).join('');
-
-  /* hero wipe */
-  const hero = document.getElementById('top');
-  const knob = document.getElementById('knob');
-  let x = 55, touched = false, dragging = false;
-  const setX = v => { x = Math.max(0, Math.min(100, v)); hero.style.setProperty('--x', x + '%'); knob.setAttribute('aria-valuenow', Math.round(x)); };
-  const fromEvent = e => { const r = hero.getBoundingClientRect(); setX((e.clientX - r.left) / r.width * 100); };
-  knob.addEventListener('pointerdown', e => { dragging = touched = true; knob.setPointerCapture(e.pointerId); });
-  knob.addEventListener('pointermove', e => { if (dragging) fromEvent(e); });
-  knob.addEventListener('pointerup', () => dragging = false);
-  knob.addEventListener('keydown', e => {
-    if (e.key === 'ArrowLeft') { touched = true; setX(x - 4); e.preventDefault(); }
-    if (e.key === 'ArrowRight') { touched = true; setX(x + 4); e.preventDefault(); }
-  });
-  const tc = document.getElementById('tc');
-  const t0 = performance.now();
-  const pad = n => String(n).padStart(2, '0');
-  const tick = now => {
-    const f = Math.floor((now - t0) / 1000 * 24);
-    tc.textContent = `01:${pad(Math.floor(f / 1440) % 60)}:${pad(Math.floor(f / 24) % 60)}:${pad(f % 24)}`;
-    if (!touched && !reduce) setX(55 + Math.sin((now - t0) / 1600) * 22);
-    requestAnimationFrame(tick);
-  };
-  requestAnimationFrame(tick);
 
   /* nav background */
   const nav = document.getElementById('nav');
