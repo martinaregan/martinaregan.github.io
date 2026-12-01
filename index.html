@@ -176,7 +176,7 @@ footer{border-top:1px solid var(--line);padding:22px 0;font-size:13.5px;color:va
 
   const imgSlot = (el, path, alt) => {
     const im = new Image();
-    im.alt = alt; im.loading = 'lazy';
+    im.alt = alt; im.decoding = 'async';
     im.onload = () => { el.classList.add('has-img'); el.prepend(im); };
     im.src = path;
   };
