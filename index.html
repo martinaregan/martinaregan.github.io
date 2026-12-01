@@ -59,7 +59,8 @@ section{padding:clamp(56px,7vw,100px) 0}
 
 /* credits */
 .wall{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,140px),1fr));gap:12px}
-.mini{position:relative;aspect-ratio:2/3;background:#151719;overflow:hidden;display:flex;flex-direction:column;justify-content:flex-end;padding:12px;border:1px solid var(--line)}
+.mini{text-decoration:none;color:inherit;transition:transform .3s;position:relative;aspect-ratio:2/3;background:#151719;overflow:hidden;display:flex;flex-direction:column;justify-content:flex-end;padding:12px;border:1px solid var(--line)}
+.mini:hover{transform:translateY(-4px)}
 .mini img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 .mini b{font-size:15px;font-weight:700;line-height:1.15}
 .mini span{font-size:12.5px;color:var(--soft);margin-top:4px}
@@ -202,14 +203,18 @@ footer{border-top:1px solid var(--line);padding:22px 0;font-size:13.5px;color:va
     ["Trauma Porn Club","TV movie",2024],["Bon Bini: Bangkok Nights","Feature",2023],["Good Omens","Series",2023],
     ["Lies We Tell","Feature",2023],["Bad Sisters","Series",2022],["The Woman King","Feature",2022],["Me Time","Feature",2022]
   ];
+  const art = {"Witte Flits": "MV5BNGZiZmQ0YWUtZTg3Yi00ODFiLThjMGEtZGZlNjBjNTlkODk0XkEyXkFqcGc@", "Mr. K": "MV5BMmE4ZWY3MDAtNmFmYS00YmRkLWJmNjQtMmQ5MDk0ZmIyOGY5XkEyXkFqcGc@", "Midwinter Break": "MV5BMjdhYjkzOTMtYWZmMS00YWEyLWFkNDgtNWFlMzZhNGMzNDM2XkEyXkFqcGc@", "Bennie": "MV5BYWI2NWYzMTQtODdmMi00ZWU0LThhNTUtYjE3NzYyZjhmNDUyXkEyXkFqcGc@", "Almost Cops": "MV5BYmY4ZTNjOTItODJkMy00MTFjLTgwNGItZTk1ZjQyMjYxMWRiXkEyXkFqcGc@", "Redoubt": "MV5BZTYzYmM4MGItM2UzNi00ODBlLTlhOWMtNjVjZjJhZjIyYzU0XkEyXkFqcGc@", "Skiff": "MV5BMzk0OTlkYTItNWU1MC00NmUwLWI4MWYtMjBlNzYxMDgyNDczXkEyXkFqcGc@", "Me Time": "MV5BYjYzMTkyYjUtYTVmYi00Y2ZjLTg2N2ItZGFhODAzYTVmYzkzXkEyXkFqcGc@", "A Beautiful Imperfection": "MV5BNzYzZThiNmYtNTNmMy00NmI4LWJhYTUtM2NiNjUzZTFlMTkxXkEyXkFqcGc@", "Lies We Tell": "MV5BYTg0NjdjZjMtMGFjMS00NmE5LWJkM2QtYTM2ZTQxZTRjOGJmXkEyXkFqcGc@", "Bon Bini: Bangkok Nights": "MV5BM2M4ZWRiNTYtOTNiZC00NWI0LThhYmEtNGYzZmE4NDIxZmExXkEyXkFqcGc@", "Honestly, I'm Fine": "MV5BYmQwMjcwODgtYzI4MC00ZDRkLTgzMjYtYTM2ZWRjYjVlNzAzXkEyXkFqcGc@", "Good Omens": "MV5BMjYyMTMzMzktNWZjYy00ODQ1LTg2NzktZGU5OWJiOWZhZDFiXkEyXkFqcGc@", "The Jackpot": "MV5BNzhmOGVlZDktMDgxYy00NmM1LThkZmMtM2RhMTMzZGVhOWY0XkEyXkFqcGc@", "Bad Sisters": "MV5BYzg0ZWQzNTUtYTE0Yy00OGMyLWFkZjEtOTU5YjA2ZDdmZDEwXkEyXkFqcGc@", "Trauma Porn Club": "MV5BZDY5MmM1ODMtNTYyNS00ZjkxLTg5YTItZWI2OGU5MjliYjJmXkEyXkFqcGc@", "The Woman King": "MV5BNzM4ODY0NzctZDIyNC00MzE4LWI3NDYtYjIyYTUyZWFmYzJkXkEyXkFqcGc@", "In Alaska": "MV5BZmRjODUxMjctZmQ1Yy00YmFmLWE3M2QtNjI0NzAzNGRhYThiXkEyXkFqcGc@", "Safe Harbor": "MV5BY2FiNmRjZGMtYzAwZS00YTlhLTk3ZjctODFmMGE2NmRkMmI1XkEyXkFqcGc@", "Quatro Meninas": "MV5BODNiNWIxODQtMDI3Zi00MmI1LTgxOGUtZjc5YWYxOTc4NGY2XkEyXkFqcGc@", "Maxima": "MV5BNDc0ZjM1OTgtOTAyYi00ZTE3LTkyMDYtYzY4OWE2MDlmYzc0XkEyXkFqcGc@"};
+  const imdb = {"The Woman King": "tt8093700", "Me Time": "tt14309446", "Almost Cops": "tt27675583", "In Alaska": "tt13153946", "Honestly, I'm Fine": "tt35520399", "Midwinter Break": "tt7374950", "Quatro Meninas": "tt38523576", "Redoubt": "tt35456230", "Skiff": "tt28513051", "Bennie": "tt32045743", "Safe Harbor": "tt30221618", "The Jackpot": "tt32991581", "Witte Flits": "tt22007584", "A Beautiful Imperfection": "tt7458836", "Mr. K": "tt7972570", "Maxima": "tt27159508", "Trauma Porn Club": "tt25731956", "Bon Bini: Bangkok Nights": "tt28185403", "Good Omens": "tt1869454", "Lies We Tell": "tt10406410", "Bad Sisters": "tt15469618"};
   const wall = document.getElementById('wall');
   films.forEach(f => {
-    const d = document.createElement('div');
+    const d = document.createElement('a');
     d.className = 'mini';
+    d.href = `https://www.imdb.com/title/${imdb[f[0]]}/`;
+    d.title = `${f[0]} on IMDb`;
     const b = document.createElement('b'); b.textContent = f[0];
     const s = document.createElement('span'); s.textContent = `${f[1]}, ${f[2]}`;
     d.append(b, s);
-    imgSlot(d, `posters/${slug(f[0])}.jpg`, `${f[0]} poster`);
+    imgSlot(d, art[f[0]] ? `https://m.media-amazon.com/images/M/${art[f[0]]}._V1_FMjpg_UX400_.jpg` : `posters/${slug(f[0])}.jpg`, `${f[0]} poster`);
     wall.appendChild(d);
   });
 
