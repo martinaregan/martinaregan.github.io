@@ -8,139 +8,49 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
-/* VOICE: calm, tidy, a working artist's index
-   IDEA: a studio contact sheet: white page, the reel framed, every shot captioned
-   PICTURE: the showreel in a frame, then a thumbnail grid of finished shots
-   COLOUR and TYPE: white, near black ink, grey captions; Inter Tight throughout
-   LAYOUT: header, reel, work grid, credits, brands, about and contact */
-:root{color-scheme:light;--bg:#ffffff;--ink:#111111;--soft:#767676;--line:#e6e6e6}
+/* VOICE: nothing but the facts
+   IDEA: a single title card: name, reel, two links
+   PICTURE: the showreel
+   COLOUR and TYPE: near black, warm white, grey; Inter Tight
+   LAYOUT: one screen, centred column */
+:root{color-scheme:dark;--bg:#0c0c0c;--ink:#ece9e4;--soft:#8a8a8a}
 *{box-sizing:border-box;min-width:0}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Inter Tight",system-ui,sans-serif;overflow-x:clip}
-a{color:inherit}
-html{scroll-behavior:smooth;scroll-padding-top:20px}
-.wrap{max-width:1360px;margin:0 auto;padding:0 max(3.5vw,16px)}
-section{padding:clamp(48px,6vw,96px) 0 0}
-h2{font-size:15px;font-weight:600;margin:0 0 20px;display:flex;justify-content:space-between;gap:12px;align-items:baseline}
-h2 a{font-weight:500;color:var(--soft);text-decoration:none}
-h2 a:hover{color:var(--ink)}
-
-header .wrap{display:flex;flex-wrap:wrap;gap:8px 28px;align-items:baseline;padding-top:28px;padding-bottom:28px}
-.name{margin-right:auto;text-decoration:none;font-size:clamp(22px,2.2vw,28px);font-weight:600;letter-spacing:-.01em}
-.name span{color:var(--soft);font-weight:400}
-header a.l{text-decoration:none;color:var(--soft);font-weight:500;padding:6px 0}
-header a.l:hover,header a.l:focus-visible{color:var(--ink)}
-
-.reel{position:relative;background:#000;aspect-ratio:2.39/1;overflow:hidden}
+body{margin:0;min-height:100svh;background:var(--bg);color:var(--ink);font:16px/1.5 "Inter Tight",system-ui,sans-serif;display:flex;align-items:center}
+main{width:100%;max-width:1280px;margin:0 auto;padding:clamp(24px,5vh,56px) max(4vw,16px)}
+.top{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:8px 24px;margin-bottom:18px}
+h1{margin:0;font-size:clamp(22px,2.2vw,28px);font-weight:600;letter-spacing:-.01em}
+h1 span{color:var(--soft);font-weight:400}
+.links{display:flex;flex-wrap:wrap;gap:6px 22px}
+.links a,.links button{color:var(--ink);font:500 16px "Inter Tight",sans-serif;text-decoration:underline;text-underline-offset:4px;text-decoration-color:rgba(236,233,228,.35);background:none;border:0;padding:6px 0;cursor:pointer}
+.links a:hover,.links button:hover{text-decoration-color:var(--ink)}
+.links a:focus-visible,.links button:focus-visible{outline:2px solid var(--ink);outline-offset:3px}
+.reel{position:relative;background:#000;aspect-ratio:2.39/1}
 .reel video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
-.under{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px 20px;margin-top:12px;font-size:14px;color:var(--soft)}
-.under button{font:500 14px "Inter Tight",sans-serif;background:none;border:0;padding:6px 0;color:var(--ink);cursor:pointer;text-decoration:underline;text-underline-offset:3px}
-.under button:focus-visible{outline:2px solid var(--ink);outline-offset:3px}
-
-.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(28px,3vw,44px) clamp(16px,2vw,28px)}
-.item button{display:block;width:100%;padding:0;border:0;background:#f2f2f2;cursor:zoom-in;aspect-ratio:16/9;overflow:hidden}
-.item img{display:block;width:100%;height:100%;object-fit:cover;transition:opacity .25s}
-.item button:hover img{opacity:.88}
-.item button:focus-visible{outline:2px solid var(--ink);outline-offset:3px}
-.cap{display:flex;justify-content:space-between;gap:12px;margin-top:10px;font-size:14.5px}
-.cap span:last-child{color:var(--soft);text-align:right}
-
-.posters{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,112px),1fr));gap:12px}
-.posters a{display:block;text-decoration:none;font-size:12.5px;color:var(--soft);line-height:1.3}
-.posters .ph{aspect-ratio:2/3;background:#f2f2f2;overflow:hidden;margin-bottom:6px}
-.posters img{width:100%;height:100%;object-fit:cover;display:block;transition:opacity .25s}
-.posters a:hover img{opacity:.85}
-.posters a:hover{color:var(--ink)}
-
-.brands{font-size:clamp(18px,1.8vw,22px);line-height:1.5;max-width:60ch;margin:0}
-
-.about{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:clamp(28px,5vw,90px);border-top:1px solid var(--line);padding-top:clamp(36px,4vw,56px)}
-.about p{font-size:clamp(18px,1.7vw,21px);margin:0 0 16px;max-width:46ch}
-.rows{list-style:none;margin:0;padding:0;font-size:15px}
-.rows li{display:flex;justify-content:space-between;gap:14px;padding:10px 0;border-bottom:1px solid var(--line)}
-.rows li span:first-child{color:var(--soft)}
-.mail{font-size:clamp(22px,2.4vw,30px);font-weight:500;text-decoration:underline;text-underline-offset:5px;text-decoration-thickness:1.5px;overflow-wrap:anywhere}
-.copy{font:500 14px "Inter Tight",sans-serif;background:none;border:1px solid var(--line);border-radius:999px;padding:0 16px;min-height:40px;margin-left:10px;cursor:pointer;vertical-align:middle}
-.copy:hover{border-color:var(--ink)}
-footer{padding:56px 0 32px;font-size:13.5px;color:var(--soft)}
-
-dialog{border:0;padding:0;background:transparent;max-width:96vw;max-height:94vh}
-dialog::backdrop{background:rgba(255,255,255,.97)}
-dialog img{display:block;max-width:96vw;max-height:84vh;object-fit:contain}
-dialog .lbcap{display:flex;justify-content:space-between;gap:12px;margin-top:10px;font-size:14px;color:var(--soft)}
-dialog button{font:500 14px "Inter Tight",sans-serif;background:none;border:0;cursor:pointer;color:var(--ink);text-decoration:underline;padding:6px 0}
-
-@media(max-width:760px){.grid{grid-template-columns:minmax(0,1fr)}.about{grid-template-columns:minmax(0,1fr)}.reel{aspect-ratio:16/9}}
-@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+.under{display:flex;justify-content:space-between;gap:12px;margin-top:12px;font-size:14px;color:var(--soft)}
+.under button{font:500 14px "Inter Tight",sans-serif;color:var(--soft);background:none;border:0;padding:6px 0;cursor:pointer;text-decoration:underline;text-underline-offset:3px}
+.under button:hover{color:var(--ink)}
+@media(max-width:700px){.reel{aspect-ratio:16/9}}
 </style>
 </head>
 <body>
-
-<header>
-  <div class="wrap">
-    <a class="name" href="#top">Martina Regan <span>Compositor</span></a>
-    <a class="l" href="#work">Work</a>
-    <a class="l" href="#credits">Credits</a>
-    <a class="l" href="#about">About</a>
-  </div>
-</header>
-
-<main id="top">
-  <div class="wrap">
-    <div class="reel">
-      <video id="vid" autoplay muted loop playsinline preload="auto" poster="reel-poster.jpg">
-        <source src="reel.mp4" type="video/mp4">
-      </video>
-    </div>
-    <div class="under">
-      <span>Compositing showreel</span>
-      <button id="snd" type="button">Sound on</button>
+<main>
+  <div class="top">
+    <h1>Martina Regan <span>Compositor</span></h1>
+    <div class="links">
+      <a href="https://www.imdb.com/name/nm13672080/">IMDb</a>
+      <a href="mailto:regantina@gmail.com" id="mail">regantina@gmail.com</a>
     </div>
   </div>
-
-  <section id="work">
-    <div class="wrap">
-      <h2>Selected work</h2>
-      <div class="grid" id="grid"></div>
-    </div>
-  </section>
-
-  <section id="credits">
-    <div class="wrap">
-      <h2>Film and TV <a href="https://www.imdb.com/name/nm13672080/">IMDb</a></h2>
-      <div class="posters" id="posters"></div>
-    </div>
-  </section>
-
-  <section>
-    <div class="wrap">
-      <h2>Commercials</h2>
-      <p class="brands" id="brands"></p>
-    </div>
-  </section>
-
-  <section id="about">
-    <div class="wrap">
-      <div class="about">
-        <div>
-          <p>I'm a Nuke compositor based in Amsterdam, working on features, series and commercials for five years. Comp, look dev, cleanup and colour-managed delivery.</p>
-          <p style="margin-top:28px"><a class="mail" href="mailto:regantina@gmail.com">regantina@gmail.com</a><button class="copy" id="copy" type="button">Copy</button></p>
-        </div>
-        <ul class="rows">
-          <li><span>Now</span><span>Storm Postproduction</span></li>
-          <li><span>Before</span><span>Captcha Postproduction, EGG VFX</span></li>
-          <li><span>Credits</span><span>21 film and TV titles</span></li>
-          <li><span>Tools</span><span>Nuke, Resolve, ShotGrid, ACES</span></li>
-          <li><span>Based in</span><span>Amsterdam</span></li>
-        </ul>
-      </div>
-    </div>
-  </section>
+  <div class="reel">
+    <video id="vid" autoplay muted loop playsinline preload="auto" poster="reel-poster.jpg">
+      <source src="reel.mp4" type="video/mp4">
+    </video>
+  </div>
+  <div class="under">
+    <span>Showreel</span>
+    <button id="snd" type="button">Sound on</button>
+  </div>
 </main>
-
-<footer><div class="wrap">Martina Regan</div></footer>
-
-<dialog id="lb"><img id="lbimg" alt=""><div class="lbcap"><span id="lbcap"></span><button id="lbclose" type="button">Close</button></div></dialog>
-
 <script>
 {
   const vid = document.getElementById('vid'), snd = document.getElementById('snd');
@@ -148,87 +58,6 @@ dialog button{font:500 14px "Inter Tight",sans-serif;background:none;border:0;cu
     vid.muted = !vid.muted;
     snd.textContent = vid.muted ? 'Sound on' : 'Sound off';
     if (!vid.muted) vid.play().catch(() => {});
-  });
-
-  const shots = [
-    ["still-01.jpg","The Woman King","Comp"],
-    ["still-02.jpg","ASUS","Comp, look dev, animation"],
-    ["still-03.jpg","","Comp"],
-    ["still-04.jpg","","Comp, look dev, animation"],
-    ["still-05.jpg","","Roto and cleanup"],
-    ["still-06.jpg","","Comp and animation"],
-    ["still-07.jpg","","Comp and look dev"],
-    ["still-08.jpg","","Comp and look dev"]
-  ];
-  const lb = document.getElementById('lb');
-  const grid = document.getElementById('grid');
-  shots.forEach(([f, title, role]) => {
-    const fig = document.createElement('div'); fig.className = 'item';
-    const b = document.createElement('button'); b.type = 'button';
-    b.setAttribute('aria-label', 'Open larger');
-    const im = document.createElement('img'); im.src = f; im.loading = 'lazy';
-    im.alt = title ? `${title}, ${role.toLowerCase()}` : `Finished shot, ${role.toLowerCase()}`;
-    b.appendChild(im);
-    const cap = document.createElement('div'); cap.className = 'cap';
-    const a = document.createElement('span'); a.textContent = title || role;
-    const c = document.createElement('span'); c.textContent = title ? role : '';
-    cap.append(a, c);
-    fig.append(b, cap);
-    b.addEventListener('click', () => {
-      document.getElementById('lbimg').src = f;
-      document.getElementById('lbcap').textContent = [title, role].filter(Boolean).join(', ');
-      if (lb.showModal) lb.showModal();
-    });
-    grid.appendChild(fig);
-  });
-  document.getElementById('lbclose').addEventListener('click', () => lb.close());
-  lb.addEventListener('click', e => { if (e.target === lb) lb.close(); });
-
-  const films = [
-    ["In Alaska",2026,"tt13153946","MV5BZmRjODUxMjctZmQ1Yy00YmFmLWE3M2QtNjI0NzAzNGRhYThiXkEyXkFqcGc@"],
-    ["Honestly, I'm Fine",2026,"tt35520399","MV5BYmQwMjcwODgtYzI4MC00ZDRkLTgzMjYtYTM2ZWRjYjVlNzAzXkEyXkFqcGc@"],
-    ["Midwinter Break",2026,"tt7374950","MV5BMjdhYjkzOTMtYWZmMS00YWEyLWFkNDgtNWFlMzZhNGMzNDM2XkEyXkFqcGc@"],
-    ["Quatro Meninas",2025,"tt38523576","MV5BODNiNWIxODQtMDI3Zi00MmI1LTgxOGUtZjc5YWYxOTc4NGY2XkEyXkFqcGc@"],
-    ["Redoubt",2025,"tt35456230","MV5BZTYzYmM4MGItM2UzNi00ODBlLTlhOWMtNjVjZjJhZjIyYzU0XkEyXkFqcGc@"],
-    ["Skiff",2025,"tt28513051","MV5BMzk0OTlkYTItNWU1MC00NmUwLWI4MWYtMjBlNzYxMDgyNDczXkEyXkFqcGc@"],
-    ["Almost Cops",2025,"tt27675583","MV5BYmY4ZTNjOTItODJkMy00MTFjLTgwNGItZTk1ZjQyMjYxMWRiXkEyXkFqcGc@"],
-    ["Bennie",2025,"tt32045743","MV5BYWI2NWYzMTQtODdmMi00ZWU0LThhNTUtYjE3NzYyZjhmNDUyXkEyXkFqcGc@"],
-    ["Safe Harbor",2025,"tt30221618","MV5BY2FiNmRjZGMtYzAwZS00YTlhLTk3ZjctODFmMGE2NmRkMmI1XkEyXkFqcGc@"],
-    ["The Jackpot",2024,"tt32991581","MV5BNzhmOGVlZDktMDgxYy00NmM1LThkZmMtM2RhMTMzZGVhOWY0XkEyXkFqcGc@"],
-    ["Witte Flits",2024,"tt22007584","MV5BNGZiZmQ0YWUtZTg3Yi00ODFiLThjMGEtZGZlNjBjNTlkODk0XkEyXkFqcGc@"],
-    ["A Beautiful Imperfection",2024,"tt7458836","MV5BNzYzZThiNmYtNTNmMy00NmI4LWJhYTUtM2NiNjUzZTFlMTkxXkEyXkFqcGc@"],
-    ["Mr. K",2024,"tt7972570","MV5BMmE4ZWY3MDAtNmFmYS00YmRkLWJmNjQtMmQ5MDk0ZmIyOGY5XkEyXkFqcGc@"],
-    ["Maxima",2024,"tt27159508","MV5BNDc0ZjM1OTgtOTAyYi00ZTE3LTkyMDYtYzY4OWE2MDlmYzc0XkEyXkFqcGc@"],
-    ["Trauma Porn Club",2024,"tt25731956","MV5BZDY5MmM1ODMtNTYyNS00ZjkxLTg5YTItZWI2OGU5MjliYjJmXkEyXkFqcGc@"],
-    ["Bon Bini: Bangkok Nights",2023,"tt28185403","MV5BM2M4ZWRiNTYtOTNiZC00NWI0LThhYmEtNGYzZmE4NDIxZmExXkEyXkFqcGc@"],
-    ["Good Omens",2023,"tt1869454","MV5BMjYyMTMzMzktNWZjYy00ODQ1LTg2NzktZGU5OWJiOWZhZDFiXkEyXkFqcGc@"],
-    ["Lies We Tell",2023,"tt10406410","MV5BYTg0NjdjZjMtMGFjMS00NmE5LWJkM2QtYTM2ZTQxZTRjOGJmXkEyXkFqcGc@"],
-    ["Bad Sisters",2022,"tt15469618","MV5BYzg0ZWQzNTUtYTE0Yy00OGMyLWFkZjEtOTU5YjA2ZDdmZDEwXkEyXkFqcGc@"],
-    ["The Woman King",2022,"tt8093700","MV5BNzM4ODY0NzctZDIyNC00MzE4LWI3NDYtYjIyYTUyZWFmYzJkXkEyXkFqcGc@"],
-    ["Me Time",2022,"tt14309446","MV5BYjYzMTkyYjUtYTVmYi00Y2ZjLTg2N2ItZGFhODAzYTVmYzkzXkEyXkFqcGc@"]
-  ];
-  const posters = document.getElementById('posters');
-  films.forEach(([t, y, id, art]) => {
-    const a = document.createElement('a');
-    a.href = `https://www.imdb.com/title/${id}/`;
-    const ph = document.createElement('div'); ph.className = 'ph';
-    const im = new Image(); im.alt = `${t} poster`; im.decoding = 'async';
-    im.onload = () => ph.appendChild(im);
-    im.src = `https://m.media-amazon.com/images/M/${art}._V1_FMjpg_UX300_.jpg`;
-    const tx = document.createElement('span'); tx.textContent = `${t}, ${y}`;
-    a.append(ph, tx);
-    posters.appendChild(a);
-  });
-
-  document.getElementById('brands').textContent = ["Gucci","adidas","Montblanc","McDonald's","FedEx","Liverpool FC","ASUS",
-    "ABN AMRO","Foodora","Lipton","Chocomel","Centraal Beheer","NN","ASN Bank","DNV","Postcode Loterij","ASICS","NPO",
-    "KiKa","Smuldier","Kooker"].join(', ');
-
-  const copy = document.getElementById('copy');
-  copy.addEventListener('click', async () => {
-    try { await navigator.clipboard.writeText('regantina@gmail.com'); copy.textContent = 'Copied'; }
-    catch (e) { copy.textContent = 'Select to copy'; }
-    setTimeout(() => copy.textContent = 'Copy', 2000);
   });
 }
 </script>
