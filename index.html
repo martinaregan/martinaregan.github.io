@@ -67,7 +67,7 @@ section{padding:clamp(56px,7vw,100px) 0}
 .still:hover .cap{opacity:1}
 
 /* credits */
-.wall{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,140px),1fr));gap:12px}
+.wall{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,230px),1fr));gap:16px}
 .mini{text-decoration:none;color:inherit;transition:transform .3s;position:relative;aspect-ratio:2/3;background:#151719;overflow:hidden;display:flex;flex-direction:column;justify-content:flex-end;padding:12px;border:1px solid var(--line)}
 .mini:hover{transform:translateY(-4px)}
 .mini img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
@@ -113,6 +113,7 @@ footer{border-top:1px solid var(--line);padding:22px 0;font-size:13.5px;color:va
   section{padding:44px 0}
   .pill{min-height:46px}
 }
+@media(max-width:600px){.wall{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}}
 @media(max-width:760px){.stills{grid-template-columns:minmax(0,1fr)}.two{grid-template-columns:minmax(0,1fr)}.bar a.l{font-size:14px}}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.still img{transition:none}}
 </style>
@@ -259,7 +260,7 @@ footer{border-top:1px solid var(--line);padding:22px 0;font-size:13.5px;color:va
     const b = document.createElement('b'); b.textContent = f[0];
     const s = document.createElement('span'); s.textContent = `${f[1]}, ${f[2]}`;
     d.append(b, s);
-    imgSlot(d, art[f[0]] ? `https://m.media-amazon.com/images/M/${art[f[0]]}._V1_FMjpg_UX400_.jpg` : `posters/${slug(f[0])}.jpg`, `${f[0]} poster`);
+    imgSlot(d, art[f[0]] ? `https://m.media-amazon.com/images/M/${art[f[0]]}._V1_FMjpg_UX600_.jpg` : `posters/${slug(f[0])}.jpg`, `${f[0]} poster`);
     wall.appendChild(d);
   });
 
