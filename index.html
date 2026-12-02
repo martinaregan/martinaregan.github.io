@@ -92,18 +92,24 @@ section{padding:clamp(56px,7vw,100px) 0}
 .contact .mail{font-size:clamp(28px,5vw,64px);font-weight:700;font-stretch:78%;overflow-wrap:anywhere;margin:6px 0 18px;line-height:1.05}
 footer{border-top:1px solid var(--line);padding:22px 0;font-size:13.5px;color:var(--soft)}
 
+.heroimg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.framed{position:relative;background:#000;aspect-ratio:2.39/1}
+.framed video{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;background:#000}
 .play{position:absolute;inset:0;z-index:3;display:none;place-items:center;background:rgba(0,0,0,.25);border:0;cursor:pointer;color:#fff}
 .play span{width:64px;height:64px;border-radius:50%;background:rgba(0,0,0,.55);border:1.5px solid rgba(255,255,255,.8);display:grid;place-items:center;font-size:22px;padding-left:4px}
 .reel.paused .play{display:grid}
 @media(max-width:700px){
   .bar{position:sticky;top:0;background:rgba(11,12,13,.94);padding-top:calc(env(safe-area-inset-top) + 14px);padding-bottom:12px}
-  .bar a.l{padding:10px 0}
+  .bar{column-gap:16px}
+  .bar .me{flex-basis:100%}
+  .bar a.l{padding:6px 0;font-size:15px}
   .reel{height:auto;min-height:0;aspect-ratio:auto}
   .reel::after{display:none}
   .reelbar{position:static;padding:14px 16px 0;background:var(--bg)}
   .reelbar p{font-size:15px;color:var(--soft)}
   .reel{overflow:visible}
-  .reel video{position:relative;height:auto;aspect-ratio:16/9;display:block}
+  .heroimg{position:relative;height:auto;aspect-ratio:16/9;display:block}
+  .framed{aspect-ratio:16/9}
   section{padding:44px 0}
   .pill{min-height:46px}
 }
@@ -116,18 +122,17 @@ footer{border-top:1px solid var(--line);padding:22px 0;font-size:13.5px;color:va
 <header class="bar" id="bar">
   <a class="me" href="#top"><b>Martina Regan</b><span>Compositor, Amsterdam</span></a>
   <a class="l" href="#stills">Work</a>
+  <a class="l" href="#showreel">Reel</a>
   <a class="l" href="#credits">Credits</a>
   <a class="l" href="#contact">Contact</a>
 </header>
 
 <div class="reel" id="top">
-  <div class="fallback" id="fallback"><div><b>Showreel coming soon</b>Add reel.mp4 to the site folder and it plays here.</div></div>
-  <video id="vid" autoplay muted loop playsinline preload="metadata" poster="reel-poster.jpg"></video>
-  <button class="play" id="play" type="button" aria-label="Play showreel"><span>&#9654;</span></button>
+  <img class="heroimg" src="still-01.jpg" alt="The Woman King, final comp">
   <div class="reelbar">
     <p>Nuke compositor for film, TV and advertising. Cleanup, keys, screen inserts and skies.</p>
     <div class="ctl">
-      <button class="pill" id="snd" type="button">Sound on</button>
+      <a class="pill" href="#showreel">Watch showreel</a>
       <a class="pill acc" href="#contact">Get in touch</a>
     </div>
   </div>
@@ -138,6 +143,15 @@ footer{border-top:1px solid var(--line);padding:22px 0;font-size:13.5px;color:va
   <div class="wrap">
     <h2>Selected work</h2>
     <div class="stills" id="grid"></div>
+  </div>
+</section>
+
+<section id="showreel" style="padding-top:0">
+  <div class="wrap">
+    <h2>Showreel</h2>
+    <div class="framed">
+      <video id="vid" controls playsinline preload="none" poster="reel-poster.jpg"></video>
+    </div>
   </div>
 </section>
 
@@ -184,23 +198,10 @@ footer{border-top:1px solid var(--line);padding:22px 0;font-size:13.5px;color:va
 
 <script>
 {
-  /* reel: show the placeholder only if there's no video */
-  const vid = document.getElementById('vid'), fb = document.getElementById('fallback');
-  const reelBox = document.getElementById('top');
-  fb.style.display = 'none';
+  /* showreel: lighter file on phones, loads only when played */
+  const vid = document.getElementById('vid');
   const small = matchMedia('(max-width: 900px)').matches || (navigator.connection && navigator.connection.saveData);
   vid.src = small ? 'reel-720.mp4' : 'reel.mp4';
-  const tryPlay = () => vid.play().then(() => reelBox.classList.remove('paused')).catch(() => reelBox.classList.add('paused'));
-  vid.addEventListener('loadeddata', tryPlay, {once: true});
-  vid.addEventListener('pause', () => reelBox.classList.add('paused'));
-  vid.addEventListener('play', () => reelBox.classList.remove('paused'));
-  document.getElementById('play').addEventListener('click', tryPlay);
-  const snd = document.getElementById('snd');
-  snd.addEventListener('click', () => {
-    vid.muted = !vid.muted;
-    snd.textContent = vid.muted ? 'Sound on' : 'Sound off';
-    tryPlay();
-  });
 
   const imgSlot = (el, path, alt) => {
     const im = new Image();
@@ -211,7 +212,7 @@ footer{border-top:1px solid var(--line);padding:22px 0;font-size:13.5px;color:va
 
   /* stills: still-01.jpg ... still-07.jpg; only real images are shown, section hides if there are none */
   const grid = document.getElementById('grid');
-  let pending = 8, found = 0;
+  let pending = 7, found = 0;
   const done = () => {
     if (--pending) return;
     if (!found) {
@@ -221,7 +222,7 @@ footer{border-top:1px solid var(--line);padding:22px 0;font-size:13.5px;color:va
     const first = grid.querySelector('.still');
     if (first) first.classList.add('wide');
   };
-  for (let i = 1; i <= 8; i++) {
+  for (let i = 2; i <= 8; i++) {
     const n = String(i).padStart(2, '0');
     const im = new Image();
     im.alt = 'Still from a finished shot';
